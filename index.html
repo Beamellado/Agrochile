@@ -11,6 +11,31 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Barlow',sans-serif;background:#fff;color:#1a2e22;overflow-x:hidden}
+  <!-- PERFIL DEL USUARIO -->
+<section style="margin:40px 0;padding:20px;background:#f6fdf7;border-radius:12px;border:1px solid #e8f5e9">
+  <h3 style="margin-bottom:15px">🎯 Personaliza tu búsqueda</h3>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <select id="perfil-exp" style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <option>Recién egresado</option>
+      <option>2–5 años</option>
+      <option>+5 años</option>
+    </select>
+
+    <select id="perfil-interes" style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <option value="fruticultura">Fruticultura</option>
+      <option value="viticultura">Viticultura</option>
+      <option value="publico">Sector público</option>
+      <option value="consultoria">Consultoría</option>
+    </select>
+
+    <button onclick="mostrarRecomendacion()" style="padding:10px 16px;background:#0096C7;color:#fff;border:none;border-radius:8px;font-weight:700">
+      Ver recomendación
+    </button>
+  </div>
+
+  <div id="recomendacion-box" style="margin-top:15px;font-size:14px;color:#1a2e22"></div>
+</section>
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:2px solid #c8ecf8;transition:box-shadow .3s}
@@ -963,21 +988,51 @@ document.getElementById('qi').addEventListener('keydown',function(e){if(e.key===
 // ─── SEARCH ───
 function dq(q){document.getElementById('qi').value=q;buscar()}
 function buscar(){
-  var q=document.getElementById('qi').value.trim();if(!q)return;
-  var btn=document.getElementById('sbtn');var ra=document.getElementById('ra');
+  var q=document.getElementById('qi').value.trim();
+  if(!q)return;
+
+  var btn=document.getElementById('sbtn');
+  var ra=document.getElementById('ra');
+
   btn.disabled=true;
-  btn.innerHTML='<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px"></span>Buscando...';
-  ra.innerHTML='<div style="padding:20px 0"><div style="height:16px;margin-bottom:10px;border-radius:8px;width:70%" class="shimmer"></div><div style="height:14px;margin-bottom:8px;border-radius:8px;width:100%" class="shimmer"></div><div style="height:14px;margin-bottom:8px;border-radius:8px;width:90%" class="shimmer"></div><div style="height:14px;margin-bottom:8px;border-radius:8px;width:80%" class="shimmer"></div><div style="height:14px;border-radius:8px;width:60%" class="shimmer"></div><p style="font-size:12px;color:#7a9e8a;text-align:center;margin-top:16px">Consultando: ODEPA · Laborum · INE · ASOEX...</p></div>';
+  btn.innerHTML='Buscando...';
+
+  ra.innerHTML=`
+    <div style="padding:25px;text-align:center;color:#7a9e8a">
+      <div style="margin-bottom:10px">🌱 Analizando mercado agrícola...</div>
+      <div style="font-size:12px">ODEPA · INE · Laborum</div>
+    </div>
+  `;
+
   setTimeout(function(){
+
     var result=resp(q);
-    ra.style.opacity='0';ra.style.transition='opacity .3s';
-    setTimeout(function(){
-      ra.innerHTML='<div class="result-box" style="opacity:0;transform:translateY(16px);transition:all .5s cubic-bezier(.16,1,.3,1)"><h4>Resultado <span style="font-size:11px;background:#e0f4ff;color:#0077B6;padding:3px 10px;border-radius:20px;font-weight:700">Datos verificados</span></h4><pre>'+result+'</pre></div>';
-      ra.style.opacity='1';
-      setTimeout(function(){var b=ra.querySelector('.result-box');if(b){b.style.opacity='1';b.style.transform='none'}},50);
-    },200);
-    btn.disabled=false;btn.textContent='Consultar';
-  },1200);
+
+    ra.innerHTML=`
+      <div class="result-box" style="
+        background:#fff;
+        border-radius:14px;
+        padding:22px;
+        box-shadow:0 10px 30px rgba(0,0,0,.06);
+        animation:fadeIn .4s ease;
+      ">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong style="font-size:16px">Resultado inteligente</strong>
+          <span style="font-size:11px;background:#e0f4ff;color:#0077B6;padding:4px 10px;border-radius:20px">
+            IA AgroChile
+          </span>
+        </div>
+
+        <div style="white-space:pre-line;line-height:1.6;font-size:14px">
+          ${result}
+        </div>
+      </div>
+    `;
+
+    btn.disabled=false;
+    btn.textContent='Consultar';
+
+  },800);
 }
 
 // ─── SECTORES ───
